@@ -1,0 +1,18 @@
+name: Conftest Policy Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  conftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Conftest
+        run: |
+          wget https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz
+          tar -xzf conftest_0.71.1_Linux_x86_64.tar.gz conftest
+          sudo mv conftest /usr/local/bin
+      - name: Run Conftest
+        run: conftest test bad-policy.json --all-namespaces
